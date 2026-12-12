@@ -1,0 +1,12 @@
+Same cafe website, three eras of web design: 2006, 2016, 2026. Which one is yours?
+
+2006? Visitor counter. Under construction sign. Comic Sans everywhere, and honestly I miss it a little.
+
+2016 gave us the hero slider and three round icons that every cafe website copied.
+
+2026 is a 3D cold brew can I built with three.js and GSAP, with liquid ribbons, beans and ice, running live in the browser. No video tricks.
+
+I make sites like this for cafes and small brands. The code is free, link in bio.
+Comment CODE and I'll send you the link too.
+
+#webdesign #threejs #creativecoding #cafe #frontend

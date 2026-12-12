@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Moka Moon | Specialty Coffee</title>
+<style>
+html{zoom:2}
+*{box-sizing:border-box}
+body{margin:0;width:540px;min-height:960px;font-family:"Open Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#555;background:#fff}
+.nav{height:52px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #e7e7e7;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.brand{font-family:"Montserrat","Segoe UI",Arial;font-weight:700;letter-spacing:2px;font-size:16px;color:#333;text-transform:uppercase}
+.brand b{color:#e67e22}
+.burger{width:38px;height:32px;border:1px solid #ddd;border-radius:4px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9px}
+.burger i{display:block;height:2px;background:#888;border-radius:1px}
+.hero{position:relative;height:340px;overflow:hidden;color:#fff;text-align:center;
+ background:
+  radial-gradient(circle at 18% 22%,rgba(255,200,120,.55) 0 14px,transparent 15px),
+  radial-gradient(circle at 78% 15%,rgba(255,220,160,.45) 0 22px,transparent 23px),
+  radial-gradient(circle at 62% 30%,rgba(255,180,90,.35) 0 10px,transparent 11px),
+  radial-gradient(circle at 35% 10%,rgba(255,240,200,.35) 0 18px,transparent 19px),
+  radial-gradient(circle at 90% 40%,rgba(255,190,110,.4) 0 12px,transparent 13px),
+  radial-gradient(ellipse at 50% 120%,#6b3d1f 0,#3a2111 45%,transparent 70%),
+  linear-gradient(180deg,#2b1a10 0%,#4a2c17 55%,#7a4a26 56%,#5a3519 100%)}
+.hero:before{content:"";position:absolute;inset:0;filter:blur(2px);background:
+  radial-gradient(ellipse 70px 14px at 50% 272px,rgba(0,0,0,.45),transparent 70%)}
+.cup{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:200px;height:134px}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.hero .txt{position:relative;padding-top:44px}
+.hero h1{font-family:"Montserrat","Segoe UI",Arial;font-weight:300;font-size:30px;margin:0 0 6px;letter-spacing:1px}
+.hero h1 b{font-weight:700}
+.hero p{margin:0 auto 16px;font-size:13px;width:360px;opacity:.9}
+.b{display:inline-block;padding:10px 22px;border-radius:3px;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0 4px}
+.b1{background:#e67e22;color:#fff;box-shadow:0 3px 0 #b86518}
+.b2{border:2px solid #fff;color:#fff}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #fff;margin:0 4px}
+.dots i.on{background:#fff}
+.arr{position:absolute;top:150px;font-size:30px;opacity:.7;font-family:Arial}
+section{padding:26px 18px;text-align:center}
+h2{font-family:"Montserrat","Segoe UI",Arial;color:#333;font-size:19px;margin:0 0 4px;text-transform:uppercase;letter-spacing:2px}
+.line{width:46px;height:3px;background:#e67e22;margin:8px auto 18px}
+.cols{display:flex;gap:12px}
+.col{flex:1}
+.ic{width:62px;height:62px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.col h3{font-size:13px;color:#333;margin:0 0 4px;font-weight:700}
+.col p{font-size:11px;line-height:1.5;margin:0}
+.grey{background:#f5f5f5}
+.story{display:flex;gap:14px;text-align:left;align-items:center}
+.ph{width:180px;height:130px;flex:none;border-radius:2px;background:
+ radial-gradient(circle at 30% 40%,#f3e2c7 0 22px,#c9a678 23px 26px,transparent 27px),
+ radial-gradient(circle at 30% 40%,#8b5a2b 0 30px,transparent 31px),
+ radial-gradient(circle at 72% 62%,#f3e2c7 0 16px,#c9a678 17px 19px,transparent 20px),
+ radial-gradient(circle at 72% 62%,#7a4a26 0 22px,transparent 23px),
+ repeating-linear-gradient(90deg,#a87444 0 18px,#9a6a3d 18px 36px)}
+.story p{font-size:12px;line-height:1.6;margin:6px 0 10px}
+.quote{font-style:italic;font-size:13px;color:#666;line-height:1.6;margin:0 20px}
+.av{width:44px;height:44px;border-radius:50%;margin:12px auto 4px;background:linear-gradient(135deg,#1abc9c,#3498db)}
+.who{font-size:11px;font-weight:700;color:#333}
+.sub{display:flex;max-width:400px;margin:0 auto}
+.sub span{flex:1;border:1px solid #ccc;border-right:0;border-radius:3px 0 0 3px;padding:9px;font-size:12px;color:#aaa;text-align:left;background:#fff}
+.sub b{background:#1abc9c;color:#fff;padding:9px 16px;font-size:12px;border-radius:0 3px 3px 0}
+footer{background:#2c3e50;color:#bdc3c7;text-align:center;padding:18px;font-size:11px}
+.soc{margin-bottom:10px}
+.soc i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#34495e;margin:0 4px;color:#fff;font-style:normal;font-weight:700;font-size:13px;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="nav"><div class="brand">Moka<b>Moon</b></div><div class="burger"><i></i><i></i><i></i></div></div>
+
+<div class="hero">
+ <svg class="cup" viewBox="0 0 120 80"><ellipse cx="58" cy="72" rx="52" ry="7" fill="#e9e2d6"/><path d="M22 24h72l-6 40q-2 8-12 8H40q-10 0-12-8z" fill="#f4efe6"/><ellipse cx="58" cy="24" rx="36" ry="7" fill="#5b3418"/><ellipse cx="58" cy="24" rx="20" ry="3.5" fill="#c99a64"/><path d="M93 32q16 0 14 14t-17 12" fill="none" stroke="#f4efe6" stroke-width="6"/></svg>
+ <div class="overlay"></div>
+ <div class="txt">
+  <h1>Crafted with <b>Love.</b></h1>
+  <p>Handpicked beans, roasted fresh every morning. Your neighborhood coffee spot since 2006.</p>
+  <span class="b b1">Order Now</span><span class="b b2">View Menu</span>
+ </div>
+ <div class="arr" style="left:10px">&lsaquo;</div><div class="arr" style="right:10px">&rsaquo;</div>
+ <div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<section>
+ <h2>Why Moka Moon</h2><div class="line"></div>
+ <div class="cols">
+  <div class="col"><div class="ic" style="background:#e67e22"><svg width="30" height="30" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" fill="#fff" transform="rotate(30 12 12)"/><path d="M8 5q8 7 0 14" stroke="#e67e22" stroke-width="1.6" fill="none" transform="rotate(30 12 12)"/></svg></div><h3>Fresh Beans</h3><p>Single origin beans roasted in small batches.</p></div>
+  <div class="col"><div class="ic" style="background:#1abc9c"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 9q10-8 20 0M5 13q7-5 14 0M8.5 16.5q3.5-2.5 7 0"/><circle cx="12" cy="20" r="1.2" fill="#fff"/></svg></div><h3>Free Wi-Fi</h3><p>Fast internet. Stay as long as you like.</p></div>
+  <div class="col"><div class="ic" style="background:#3498db"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z" fill="#fff"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17" stroke="#fff" stroke-width="2" fill="none"/><path d="M8 3v3M11 2v4M14 3v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Cozy Space</h3><p>Comfy seats, good music, great people.</p></div>
+ </div>
+</section>
+
+<section class="grey">
+ <div class="story"><div class="ph"></div><div><h2 style="text-align:left;font-size:16px">Our Story</h2><div class="line" style="margin:8px 0"></div><p>What started as a tiny corner shop is now the place where the whole neighborhood meets. Every cup is made by hand.</p><span class="b b1" style="margin:0">Learn More</span></div></div>
+</section>
+
+<section>
+ <h2>What People Say</h2><div class="line"></div>
+ <p class="quote">"Best latte I've had in years. The staff remembers my order every single time!"</p>
+ <div class="av"></div><div class="who">Happy Customer &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</div>
+ <div class="dots" style="position:static;margin-top:10px"><i class="on" style="border-color:#e67e22;background:#e67e22"></i><i style="border-color:#ccc"></i><i style="border-color:#ccc"></i></div>
+</section>
+
+<section class="grey" style="padding:22px 18px">
+ <h2 style="font-size:15px">Get 10% Off Your First Order</h2><div class="line"></div>
+ <div class="sub"><span>Enter your email</span><b>SUBSCRIBE</b></div>
+</section>
+
+<footer>
+ <div class="soc"><i>f</i><i>t</i><i>in</i><i>G+</i></div>
+ &copy; 2016 Moka Moon Coffee. Designed with Bootstrap 3.
+</footer>
+</body></html>

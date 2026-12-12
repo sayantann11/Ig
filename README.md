@@ -1,5 +1,8 @@
 # Close your laptop: 3 Claude Duet prompts to copy
 
+> **More free code:** [Same cafe, three eras of web design (2006, 2016, 2026)](cafe-3-eras/), with a 3D three.js coffee can.
+
+
 ![Claude works while you sleep](cover.jpg)
 
 Claude Duet is Anthropic's agent that keeps working in the cloud when your laptop is shut. Here are three jobs to hand it tonight, and one it will always refuse.

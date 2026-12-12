@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Moka Moon · Cold brew, slow made</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;800&display=block" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.187.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.187.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+:root{--bg:#0c0806;--cream:#f1e6d2;--mute:rgba(241,230,210,.6);--cop:#d8945a;--cop2:#f0b47a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif}
+body{background:radial-gradient(70% 38% at 50% 56%,#3a2213 0%,#1a0f09 45%,transparent 75%),radial-gradient(100% 30% at 50% 0%,#1d140e,transparent 70%),#0b0705}
+.glow{position:absolute;left:50%;top:1040px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(216,148,90,.55),rgba(216,148,90,.12) 40%,transparent 68%);z-index:0}
+.ghost{position:absolute;top:760px;left:0;white-space:nowrap;font:400 430px/1 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(241,230,210,.11);letter-spacing:6px;z-index:0}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;z-index:1}
+.ui{position:absolute;inset:0;z-index:2;pointer-events:none}
+.grain{position:absolute;inset:0;z-index:4;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.glass{background:rgba(255,244,228,.06);border:1px solid rgba(255,240,220,.14);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.6)}
+nav{position:absolute;top:56px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Instrument Serif",serif;font-size:48px;letter-spacing:-.5px;display:flex;align-items:center;gap:14px}
+.moon{width:36px;height:36px;border-radius:50%;background:var(--cream);box-shadow:inset -11px -4px 0 0 var(--bg)}
+.pill{display:flex;gap:6px;padding:8px;border-radius:999px}
+.pill span{padding:14px 26px;border-radius:999px;font-size:22px;color:var(--mute)}
+.pill span.on{background:var(--cream);color:#1a120d;font-weight:600}
+.eyebrow{position:absolute;top:214px;left:58px;font-size:20px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--cop);display:flex;align-items:center;gap:16px}
+.eyebrow:before{content:"";width:48px;height:2px;background:var(--cop)}
+h1{position:absolute;top:258px;left:52px;font-weight:400;line-height:.86}
+h1 .ln{display:block;overflow:hidden;padding-bottom:10px}
+h1 .ln span{display:inline-block}
+.a{font:400 168px/0.92 Anton,sans-serif;letter-spacing:-1px;text-transform:uppercase}
+.s{font:italic 400 176px/0.86 "Instrument Serif",serif;color:var(--cop2);letter-spacing:-4px}
+.card{position:absolute;border-radius:30px;padding:24px 28px}
+.c1{left:44px;top:1150px;width:300px}
+.c2{right:44px;top:820px;width:268px}
+.c3{right:52px;top:1236px;width:236px}
+.k{font-size:16px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--mute)}
+.v{font-family:"Instrument Serif",serif;font-size:46px;line-height:1.02;margin-top:8px}
+.big{font:400 92px/1 Anton,sans-serif;color:var(--cream);margin-top:6px}
+.big small{font:500 26px Inter;color:var(--cop2);margin-left:8px}
+.notes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.notes b{font-weight:500;font-size:18px;padding:8px 15px;border-radius:999px;border:1px solid rgba(241,230,210,.25)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:64px;margin-top:16px}
+.bars i{flex:1;border-radius:6px;background:linear-gradient(var(--cop2),rgba(216,148,90,.2));transform-origin:bottom}
+.live{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--mute);margin-top:14px}
+.live:before{content:"";width:10px;height:10px;border-radius:50%;background:#8bd17c;box-shadow:0 0 12px #8bd17c}
+.band{position:absolute;left:-40px;right:-40px;top:1520px;height:96px;background:var(--cop);transform:rotate(-3deg);overflow:hidden;display:flex;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.band .tr{white-space:nowrap;font:400 52px/1 Anton,sans-serif;color:#1a0f08;letter-spacing:2px;text-transform:uppercase}
+.band .tr em{font-style:normal;display:inline-block;width:18px;height:18px;border-radius:50%;background:#1a0f08;margin:0 34px;vertical-align:middle}
+.cta{position:absolute;top:1700px;left:56px;display:flex;align-items:center;gap:18px;padding:12px 12px 12px 40px;border-radius:999px;background:var(--cream);color:#16100c;font-size:28px;font-weight:600;white-space:nowrap}
+.cta em{font-style:normal;width:68px;height:68px;border-radius:50%;background:#16100c;color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:32px}
+.side{position:absolute;top:1712px;right:58px;text-align:right;font-size:20px;line-height:1.5;color:var(--mute)}
+.side b{color:var(--cream);font-weight:600}
+</style></head>
+<body>
+<div class="glow"></div>
+<div class="ghost" id="ghost">COLD BREW · COLD BREW · COLD BREW · COLD BREW ·</div>
+<canvas id="gl"></canvas>
+<div class="vig"></div>
+<div class="ui">
+  <nav><div class="logo"><span class="moon"></span>Moka Moon</div>
+    <div class="pill glass"><span class="on">Shop</span><span>Visit</span><span>Story</span></div></nav>
+  <div class="eyebrow" id="eb">Small-batch cold brew</div>
+  <h1>
+    <span class="ln a"><span>Slow</span> <span>coffee</span></span>
+    <span class="ln"><span class="a">for</span> <span class="s">fast</span></span>
+    <span class="ln a"><span>mornings.</span></span>
+  </h1>
+  <div class="card glass c2"><div class="k">Today's roast</div><div class="v">Ethiopia<br><i>Guji</i></div>
+    <div class="bars"><i style="height:45%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:95%"></i><i style="height:55%"></i></div>
+    <div class="live">Roasted this morning</div></div>
+  <div class="card glass c1"><div class="k">Tasting notes</div>
+    <div class="notes"><b>Jasmine</b><b>Peach</b><b>Dark honey</b></div></div>
+  <div class="card glass c3"><div class="k">Steeped for</div><div class="big"><span id="hrs">18</span><small>hours</small></div></div>
+  <div class="band"><div class="tr" id="tr"></div></div>
+  <div class="cta">Reserve a table <em>&rarr;</em></div>
+  <div class="side"><b>Open daily</b><br>7am to 9pm</div>
+</div>
+<div class="grain"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+{
+const q = new URLSearchParams(location.search);
+const tFix = q.has('t') ? parseFloat(q.get('t')) : null;
+const W = 1080, H = 1920;
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const out3 = (a, b, x) => 1 - (1 - clamp((x - a) / (b - a))) ** 3;
+const outBack = (a, b, x) => { const t = clamp((x - a) / (b - a)), c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+
+// ---------- marquee text ----------
+const items = ['Cold brew', 'Oat flat white', 'Moon espresso', 'Pastry at 6am', 'Small batch'];
+document.getElementById('tr').innerHTML = Array(4).fill(items.map(s => s + '<em></em>').join('')).join('');
+
+// ---------- DOM timeline (paused, driven by t) ----------
+const tl = gsap.timeline({ paused: true });
+tl.from('#eb', { x: -60, opacity: 0, duration: .6, ease: 'power3.out' }, .25)
+  .from('h1 .ln > span, h1 .ln > .a, h1 .ln > .s', { yPercent: 115, rotate: 6, duration: .9, ease: 'power4.out', stagger: .09 }, .35)
+  .from('nav', { y: -40, opacity: 0, duration: .6, ease: 'power3.out' }, .1)
+  .from('.c2', { x: 120, opacity: 0, duration: .8, ease: 'power3.out' }, 2.0)
+  .from('.c2 .bars i', { scaleY: 0, duration: .6, ease: 'back.out(2)', stagger: .07 }, 2.3)
+  .from('.c1', { x: -120, opacity: 0, duration: .8, ease: 'power3.out' }, 2.25)
+  .from('.c1 .notes b', { scale: .4, opacity: 0, duration: .45, ease: 'back.out(2.4)', stagger: .08 }, 2.55)
+  .from('.c3', { y: 80, opacity: 0, duration: .8, ease: 'power3.out' }, 2.45)
+  .from('.band', { xPercent: -110, duration: .9, ease: 'power4.out' }, 1.7)
+  .from('.cta, .side', { y: 60, opacity: 0, duration: .7, ease: 'power3.out', stagger: .1 }, 2.1)
+  .from('.ghost', { opacity: 0, duration: 1.2 }, 1.2)
+  .from('.glow', { scale: .2, opacity: 0, duration: 1.4, ease: 'expo.out' }, .1);
+const hrs = document.getElementById('hrs'), trEl = document.getElementById('tr'), ghost = document.getElementById('ghost');
+
+// ---------- renderer ----------
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H, false);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+r.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(r);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.7;
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+cam.position.set(0, 0.9, 15); cam.lookAt(0, -0.35, 0);
+r.setClearColor(0x000000, 0);
+
+const key = new THREE.DirectionalLight(0xffe2c2, 3.2); key.position.set(-5, 6, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff9a50, 5); rim.position.set(5, 2, -5); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0xffc89a, 2.2); rim2.position.set(-6, -1, -4); scene.add(rim2);
+const fill = new THREE.PointLight(0xffe7cc, 14, 20, 2); fill.position.set(3, 1, 7); scene.add(fill);
+
+// ---------- can label (canvas) ----------
+await document.fonts.load('400 300px Anton'); await document.fonts.load('italic 400 200px "Instrument Serif"'); await document.fonts.load('400 200px "Instrument Serif"'); await document.fonts.load('800 50px Inter');
+const LW = 2048, LH = 1368;
+function label() {
+  const c = document.createElement('canvas'); c.width = LW; c.height = LH; const g = c.getContext('2d'); const cx = LW / 2;
+  let gr = g.createLinearGradient(0, 0, 0, LH); gr.addColorStop(0, '#1d130d'); gr.addColorStop(.6, '#140d09'); gr.addColorStop(1, '#0d0806');
+  g.fillStyle = gr; g.fillRect(0, 0, LW, LH);
+  // brushed grain
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,220,180,${Math.random() * .035})`; g.fillRect(Math.random() * LW, Math.random() * LH, 1 + Math.random() * 2, 30 + Math.random() * 160); }
+  // copper bands
+  const cop = g.createLinearGradient(0, 0, LW, 0); [0, .25, .5, .75, 1].forEach((s, i) => cop.addColorStop(s, i % 2 ? '#f6c08a' : '#a8612f'));
+  g.fillStyle = cop; g.fillRect(0, 60, LW, 10); g.fillRect(0, LH - 70, LW, 10); g.fillRect(0, 84, LW, 3); g.fillRect(0, LH - 87, LW, 3);
+  // big moon (copper crescent)
+  const mg = g.createRadialGradient(cx - 80, 330, 20, cx, 420, 260); mg.addColorStop(0, '#ffd3a1'); mg.addColorStop(.55, '#d8945a'); mg.addColorStop(1, '#7c4320');
+  g.fillStyle = mg; g.beginPath(); g.arc(cx, 420, 230, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#171009'; g.beginPath(); g.arc(cx + 95, 375, 205, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = 'rgba(240,180,122,.55)'; g.lineWidth = 4; g.beginPath(); g.arc(cx, 420, 270, 0, Math.PI * 2); g.stroke();
+  // wordmark
+  g.textAlign = 'center'; g.fillStyle = '#f1e6d2';
+  g.font = '400 210px "Instrument Serif"'; g.fillText('Moka Moon', cx, 860);
+  g.font = '400 132px Anton'; g.fillStyle = cop; g.letterSpacing = '28px'; g.fillText('COLD BREW', cx + 14, 1030); g.letterSpacing = '0px';
+  g.font = '800 34px Inter'; g.fillStyle = 'rgba(241,230,210,.7)'; g.letterSpacing = '12px';
+  g.fillText('SMALL BATCH · 18 HOUR STEEP', cx + 6, 1130); g.fillText('ETHIOPIA GUJI · 250 ML', cx + 6, 1185); g.letterSpacing = '0px';
+  // back side: notes + vertical type
+  g.save(); g.translate(cx - 760, LH / 2); g.rotate(-Math.PI / 2); g.font = '400 150px Anton'; g.fillStyle = 'rgba(241,230,210,.08)'; g.fillText('SLOW COFFEE', 0, 50); g.restore();
+  g.save(); g.translate(cx + 760, LH / 2); g.rotate(Math.PI / 2); g.font = '400 150px Anton'; g.fillStyle = 'rgba(216,148,90,.18)'; g.fillText('FAST MORNINGS', 0, 50); g.restore();
+  g.textAlign = 'left'; g.font = 'italic 400 64px "Instrument Serif"'; g.fillStyle = '#f0b47a';
+  ['Jasmine', 'Peach', 'Dark honey'].forEach((s, i) => g.fillText(s, 120, 520 + i * 90));
+  g.fillStyle = 'rgba(241,230,210,.6)'; g.font = '600 26px Inter'; g.fillText('TASTING NOTES', 120, 430);
+  for (let i = 0; i < 34; i++) { g.fillStyle = '#f1e6d2'; g.fillRect(1700 + i * 7, 1060, i % 3 ? 3 : 5, 120); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+}
+
+// ---------- can ----------
+const R = 0.5, CH = 2.1;
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xd9d4cc, metalness: 1, roughness: 0.22, clearcoat: .4 });
+const body = new THREE.MeshPhysicalMaterial({ map: label(), metalness: .55, roughness: .38, clearcoat: .8, clearcoatRoughness: .25, envMapIntensity: 1.1 });
+const lathe = (pts, m, seg = 128) => { const g = new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg); g.computeVertexNormals(); return new THREE.Mesh(g, m); };
+const can = new THREE.Group();
+can.add(new THREE.Mesh(new THREE.CylinderGeometry(R, R, CH, 160, 1, true), body));
+const top = new THREE.Group(); top.position.y = CH / 2; can.add(top);
+top.add(lathe([[R, 0], [R, .025], [R * .975, .06], [R * .9, .14], [R * .865, .185], [R * .875, .2], [R * .9, .215], [R * .895, .235], [R * .86, .24], [R * .84, .22], [R * .82, .19]], alu));
+const lid = new THREE.Mesh(new THREE.CircleGeometry(R * .82, 96).rotateX(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0xbdb6ac, metalness: 1, roughness: .35 })); lid.position.y = .19; top.add(lid);
+const tab = new THREE.Mesh(new RoundedBoxGeometry(.26, .014, .15, 2, .006), alu); tab.position.set(0, .2, .09); top.add(tab);
+const riv = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .02, 20), alu); riv.position.set(0, .2, .02); top.add(riv);
+const bot = lathe([[.001, -.075], [R * .5, -.095], [R * .76, -.135], [R * .84, -.14], [R * .93, -.105], [R * .985, -.05], [R, 0]], alu); bot.position.y = -CH / 2; can.add(bot);
+// condensation droplets
+const dropGeo = new THREE.SphereGeometry(1, 14, 10);
+const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transmission: 1, thickness: .02, ior: 1.33, clearcoat: 1, envMapIntensity: 2.2, transparent: true, opacity: .9 });
+const ND = 420, drops = new THREE.InstancedMesh(dropGeo, dropMat, ND);
+const d = new THREE.Object3D();
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < ND; i++) {
+  const a = rnd() * Math.PI * 2, y = -0.92 + rnd() * 1.84, s = 0.004 + rnd() ** 4 * 0.017;
+  d.position.set(Math.sin(a) * R * 1.001, y, Math.cos(a) * R * 1.001);
+  d.lookAt(Math.sin(a) * 2, y, Math.cos(a) * 2);
+  d.scale.set(s, s * (1.1 + rnd() * .6), s * .45); d.updateMatrix(); drops.setMatrixAt(i, d.matrix);
+}
+can.add(drops);
+const canWrap = new THREE.Group(); canWrap.add(can); scene.add(canWrap);
+
+// ---------- liquid ribbons (espresso + cream) ----------
+class Helix extends THREE.Curve {
+  constructor(phase, turns, r0, dir) { super(); Object.assign(this, { phase, turns, r0, dir }); }
+  getPoint(u, o = new THREE.Vector3()) { const a = this.dir * u * this.turns * Math.PI * 2 + this.phase, rr = this.r0 + .3 * Math.sin(u * Math.PI); return o.set(Math.cos(a) * rr, -1.7 + 3.4 * u + .14 * Math.sin(u * 9), Math.sin(a) * rr); }
+}
+function swirl(phase, turns, r0, dir, th, color) {
+  const TS = 420, RS = 18, cv = new Helix(phase, turns, r0, dir), geo = new THREE.TubeGeometry(cv, TS, th, RS, false);
+  const n = geo.attributes.position.count, aU = new Float32Array(n), aC = new Float32Array(n * 3);
+  for (let i = 0; i <= TS; i++) { const c = cv.getPointAt(i / TS); for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j; aU[k] = i / TS; aC[k * 3] = c.x; aC[k * 3 + 1] = c.y; aC[k * 3 + 2] = c.z; } }
+  geo.setAttribute('aU', new THREE.BufferAttribute(aU, 1)); geo.setAttribute('aCenter', new THREE.BufferAttribute(aC, 3));
+  const uni = { uHead: { value: 0 }, uTail: { value: 0 } };
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: .08, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6, sheen: .4, sheenColor: new THREE.Color(0xffd2a0) });
+  m.onBeforeCompile = sh => { sh.uniforms.uHead = uni.uHead; sh.uniforms.uTail = uni.uTail;
+    sh.vertexShader = 'attribute float aU;\nattribute vec3 aCenter;\nuniform float uHead;\nuniform float uTail;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      float w = smoothstep(uTail, uTail + .12, aU) * (1.0 - smoothstep(uHead - .12, uHead, aU)); transformed = mix(aCenter, transformed, w);`); };
+  const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; return { mesh, uni };
+}
+const ribbons = [swirl(0, 1.25, .74, 1, .07, 0x4a2412), swirl(Math.PI, 1.1, .82, 1, .05, 0xf0dcc0), swirl(1.7, .9, .9, -1, .025, 0x7a3f1d)];
+const ribG = new THREE.Group(); ribbons.forEach(s => ribG.add(s.mesh)); canWrap.add(ribG);
+
+// ---------- beans ----------
+const bg = new THREE.SphereGeometry(1, 48, 32), bp = bg.attributes.position;
+for (let i = 0; i < bp.count; i++) { let x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i); if (z > 0) z -= .45 * Math.exp(-(x * x) / .01) * z; bp.setXYZ(i, x, y, z); }
+bg.computeVertexNormals();
+const beanMat = new THREE.MeshPhysicalMaterial({ color: 0x4a2814, roughness: .34, clearcoat: .8, clearcoatRoughness: .25, sheen: .5, sheenColor: new THREE.Color(0xc77a42) });
+const NB = 34, beans = new THREE.InstancedMesh(bg, beanMat, NB), BD = [];
+for (let i = 0; i < NB; i++) {
+  const th = rnd() * Math.PI * 2, ph = Math.acos(2 * rnd() - 1), rad = 2.0 + rnd() * 2.6;
+  BD.push({ dir: new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph) * .8, Math.sin(ph) * Math.sin(th) * .6), rad, sp: (rnd() - .5) * .5, rot: new THREE.Vector3(rnd() * 6, rnd() * 6, rnd() * 6), rs: .4 + rnd(), s: .13 + rnd() * .09, bob: rnd() * 6 });
+}
+scene.add(beans);
+// ---------- ice ----------
+const iceMat = new THREE.MeshPhysicalMaterial({ color: 0xffd9b8, metalness: 0, roughness: .05, clearcoat: 1, envMapIntensity: 2.4, transparent: true, opacity: .32, depthWrite: false, side: THREE.DoubleSide });
+const ices = [[-1.9, -1.7, 1.2, .5], [1.75, -1.95, .9, .42], [-2.1, .6, -.6, .36], [2.2, .55, -1, .3], [.9, -2.35, 1.7, .34]].map(([x, y, z, s], i) => {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 4, .16), iceMat); m.userData = { x, y, z, s, i }; scene.add(m); return m;
+});
+
+// ---------- loop ----------
+const T0 = performance.now(); let frames = 0;
+const tmp = new THREE.Vector3();
+function draw(t) {
+  tl.time(Math.min(t, tl.duration()));
+  hrs.textContent = Math.round(18 * out3(2.5, 3.6, t));
+  trEl.style.transform = `translateX(${-(t * 110) % 1460}px)`;
+  ghost.style.transform = `translateX(${-200 - t * 40}px)`;
+
+  const boom = out3(.15, 1.5, t), canIn = outBack(.7, 2.0, t);
+  canWrap.position.set(0.15, -1.0 + (1 - canIn) * -7 + Math.sin(t * 1.1) * .06, 0);
+  canWrap.scale.setScalar(1.4);
+  canWrap.rotation.set(.1, 0, -.14 + Math.sin(t * .6) * .03);
+  can.rotation.y = Math.PI - (1 - out3(.7, 2.4, t)) * Math.PI * 3 + Math.sin(t * .5) * .55;
+  ribG.rotation.y = -t * .45;
+  const head = ss(1.3, 2.9, t);
+  ribbons.forEach((s, i) => { s.uni.uHead.value = head * 1.13; s.uni.uTail.value = 0; });
+
+  BD.forEach((b, i) => {
+    const ang = t * b.sp * .4;
+    tmp.copy(b.dir).multiplyScalar(b.rad * boom).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+    d.position.set(tmp.x, Math.min(tmp.y, 1.6) - .5 + Math.sin(t * .8 + b.bob) * .08, tmp.z);
+    d.rotation.set(b.rot.x + t * b.rs * .6, b.rot.y + t * b.rs * .4, b.rot.z);
+    d.scale.set(b.s * .78, b.s, b.s * .62).multiplyScalar(.2 + .8 * boom); d.updateMatrix(); beans.setMatrixAt(i, d.matrix);
+  });
+  beans.instanceMatrix.needsUpdate = true;
+  ices.forEach(m => { const u = m.userData, k = out3(.3 + u.i * .08, 1.7, t);
+    m.position.set(u.x * k, u.y * k - .3 + Math.sin(t * .7 + u.i) * .07, u.z * k); m.scale.setScalar(u.s * (.3 + .7 * k));
+    m.rotation.set(u.i + t * .25, u.i * 2 + t * .2, u.i * .5); });
+
+  r.render(scene, cam);
+}
+window.__draw = draw; // the reel recorder calls this with an exact time
+function frame() {
+  if (window.__manual) return;
+  draw(tFix ?? (performance.now() - T0) / 1000);
+  if (++frames === 6) window.__ready = true;
+  requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body></html>
