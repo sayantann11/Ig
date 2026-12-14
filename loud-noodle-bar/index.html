@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LOUD noodle bar</title>
+<meta name="claude:search" content="Landing site for LOUD, a fictional noodle bar where slurping is the rule. A 3D ramen bowl is built topping by topping as you scroll, with a volume-dial menu, a hold-to-slurp noise meter and a stool picker. Bold red, yellow, pink and blue poster style." />
+<meta name="description" content="LOUD is a nine-stool noodle bar where slurping is the rule. A 3D landing site." />
+<meta name="theme-color" content="#f2330d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f2330d'/%3E%3Cpath d='M5 15h22a11 11 0 0 1-22 0z' fill='%23fff1da'/%3E%3C/svg%3E" />
+<style>html{background:#f2330d}</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><i></i><i></i></div>
+<div id="words" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top">LOUD</a>
+  <nav><a href="#bowl">The bowl</a><a href="#menu">Menu</a><a href="#slurp">Slurp</a></nav>
+  <a class="btn" href="#visit">Grab a stool</a>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <h1>The noodle bar where slurping is the rule.</h1>
+    <div class="hero-r">
+      <p>Nine stools, one pot, no indoor voices. Open tonight from 6.</p>
+      <a class="btn dark" href="#menu">See the menu</a>
+    </div>
+  </section>
+
+  <section id="bowl" class="story"><div class="stick" id="steps"></div></section>
+
+  <section id="eat" class="eat"><div class="stick">
+    <h2 class="sr">Eat it loud</h2>
+    <svg id="ring" viewBox="-500 -500 1000 1000" aria-hidden="true"><defs><path id="rp" d="M0,-452A452,452 0 1 1 -.1,-452"/></defs><text><textPath href="#rp" textLength="2815" lengthAdjust="spacing">EAT IT HOT · EAT IT FAST · EAT IT LOUD · 麺 · </textPath></text></svg>
+  </div></section>
+
+  <section id="menu" class="menu">
+    <div class="menu-l">
+      <h2>Pick your volume</h2>
+      <div class="dialrow">
+        <button id="dial" aria-label="Turn the volume up"><i></i></button>
+        <div class="tabs" role="radiogroup" aria-label="Broth volume"></div>
+      </div>
+      <div id="dish" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="slurp" class="slurp">
+    <div class="slurp-l">
+      <h2>Slurping cools the noodle and tells the chef it's good.</h2>
+      <p id="verdict" aria-live="polite">House average is 82 dB. Beat it.</p>
+      <button id="hold" class="btn big"><span>Hold to slurp</span></button>
+    </div>
+    <div class="meter" aria-hidden="true"><b id="db">38</b><span>dB</span><div id="bars"></div></div>
+  </section>
+
+  <section id="visit" class="visit">
+    <h2>Nine stools. Pick yours.</h2>
+    <div class="counter">
+      <div class="pass"><span>Kitchen side</span></div>
+      <div id="stools" role="radiogroup" aria-label="Stools"></div>
+    </div>
+    <div class="book">
+      <div id="times" class="chips" role="radiogroup" aria-label="Time"></div>
+      <button id="reserve" class="btn red big">Hold stool 5 at 19:30</button>
+      <p id="ticket" aria-live="polite">Demo booking. Nothing is sent.</p>
+    </div>
+    <div class="info">
+      <div><h3>Open</h3><p>Tuesday to Sunday<br>18:00 until the pot is empty</p></div>
+      <div><h3>Find us</h3><p>14 Copper Lane<br>Follow the noise, red door</p></div>
+      <div><h3>House rules</h3><p>Slurp. Finish the broth.<br>Phones face down till the egg is gone.</p></div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <p class="f1">Empty bowl?<br>That's our applause.</p>
+    <div class="f2"><a class="btn" href="#top">Go again</a><small>LOUD is a fictional noodle bar. Design concept built with three.js, GSAP and Lenis.</small></div>
+  </footer>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Close your laptop: 3 Claude Duet prompts to copy
 
-> **More free code:** [Same cafe, three eras of web design (2006, 2016, 2026)](cafe-3-eras/), with a 3D three.js coffee can.
+> **More free code:** [LOUD, a 3D noodle bar website, with the prompt](loud-noodle-bar/). [Same cafe, three eras of web design (2006, 2016, 2026)](cafe-3-eras/), with a 3D three.js coffee can.
 
 
 ![Claude works while you sleep](cover.jpg)
