@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:02,800
+Maine apna group chat is tool mein daala… aur isne sabki pol khol di!
+
+2
+00:00:02,800 --> 00:00:04,600
+Aarav toh poore saal bolta hi raha.
+
+3
+00:00:04,600 --> 00:00:06,400
+Meera ko reply karne mein saat minute lagte hain.
+
+4
+00:00:06,400 --> 00:00:08,200
+Aur Kabir? Raat do baje bhi online!
+
+5
+00:00:08,200 --> 00:00:10,000
+Poore saal ka top word… sorry!
+
+6
+00:00:10,000 --> 00:00:11,600
+Upar se sabko award bhi mile.
+
+7
+00:00:11,600 --> 00:00:14,600
+Bas WhatsApp se chat export karo aur yahan daal do. Chat aapke phone se bahar nahi jaati.
+
+8
+00:00:14,600 --> 00:00:18,500
+Us dost ko tag karo jo hamesha pehle message karta hai! Free hai, open source hai, code GitHub par, link bio mein.
