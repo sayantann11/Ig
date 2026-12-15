@@ -8,7 +8,7 @@ Your WhatsApp chat, wrapped. Drop in an exported chat and get a year-in-review s
 
 ## Try it
 
-Open the site and tap **Try it with a sample chat** to see it with a made-up group chat.
+Open **https://sayantann11.github.io/Ig/chat-wrapped/** and tap **Try it with a sample chat** to see it with a made-up group chat.
 
 ## Use your own chat
 
