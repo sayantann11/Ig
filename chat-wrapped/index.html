@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatWrapped: your WhatsApp chat, wrapped</title>
+  <meta name="claude:search" content="ChatWrapped turns an exported WhatsApp chat into a year-in-review story, like a music app's yearly wrap. You pick a chat export or try a sample group chat, then tap through bold colourful cards: total messages, who talks most, who texts first, reply speed, top emojis and words, night owls, busiest month, streaks and awards. Everything runs in the browser." />
+  <meta name="description" content="See your year in any WhatsApp chat: who texts first, who replies fastest, top emojis, night owls and more. Free, open source, and your chat never leaves your phone." />
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="home" class="home">
+    <header class="top">
+      <span class="logo">ChatWrapped</span>
+      <a class="gh" id="gh-top" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Your year, in one chat</p>
+      <h1>Your WhatsApp chat,<br /><span class="grad">Wrapped.</span></h1>
+      <p class="sub">Who texts first, who replies fastest, the emoji you can't stop using, and who's awake at 3 AM. Made from your chat, right on your phone.</p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" hidden />
+        <span class="drop-icon">💬</span>
+        <span class="drop-title">Choose your exported chat</span>
+        <span class="drop-hint">.txt or .zip from WhatsApp's Export chat</span>
+      </label>
+      <button class="ghost" id="sample">Try it with a sample chat</button>
+      <p class="error" id="error" hidden></p>
+
+      <ul class="badges">
+        <li>🔒 Runs in your browser</li>
+        <li>📵 No uploads, no servers</li>
+        <li>🧑‍💻 Open source</li>
+      </ul>
+    </section>
+
+    <section class="how">
+      <h2>How to export a chat</h2>
+      <div class="steps">
+        <div class="step"><b>Android</b><span>Open the chat → ⋮ → More → Export chat → Without media. Save the file.</span></div>
+        <div class="step"><b>iPhone</b><span>Open the chat → tap the name → Export chat → Without media. Save to Files.</span></div>
+      </div>
+      <p class="fine">Then pick that file above. It is read on your device and never sent anywhere. Not affiliated with WhatsApp or Meta.</p>
+    </section>
+
+    <footer class="foot">
+      <span>Free and open source.</span>
+      <a id="gh-foot" target="_blank" rel="noopener">Get the code on GitHub</a>
+    </footer>
+  </main>
+
+  <section id="setup" class="setup" hidden>
+    <div class="panel">
+      <h2>Almost there</h2>
+      <label>Chat name<input id="title" maxlength="40" /></label>
+      <label id="year-wrap">Year<select id="year"></select></label>
+      <p class="fine" id="found"></p>
+      <button class="primary" id="go">Show my Wrapped</button>
+      <button class="ghost" id="back">Choose another chat</button>
+    </div>
+  </section>
+
+  <section id="story" class="story" hidden>
+    <div class="stage" id="stage">
+      <div class="bars" id="bars"></div>
+      <button class="close" id="close" aria-label="Close">✕</button>
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+      <button class="tap left" id="prev" aria-label="Previous card"></button>
+      <button class="tap right" id="next" aria-label="Next card"></button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="share">Share this card</button>
+      <button class="ghost" id="save">Save image</button>
+      <a class="ghost link" id="gh-story" target="_blank" rel="noopener">★ GitHub</a>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
