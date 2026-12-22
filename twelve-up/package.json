@@ -1,0 +1,15 @@
+{
+  "name": "twelve-up",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "single": "vite build && node tools/single.mjs",
+    "check": "vite build && node tools/check.mjs",
+    "film": "vite build && node tools/film.mjs"
+  },
+  "dependencies": { "gsap": "3.15.1", "lenis": "1.3.30", "three": "0.187.0" },
+  "devDependencies": { "playwright": "1.63.0", "vite": "6.4.6" }
+}

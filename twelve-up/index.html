@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve Up, pick your table</title>
+<meta name="description" content="A made-up rooftop restaurant with twelve tables. Tap one and see the view from that chair before you book.">
+<meta name="claude:search" content="A 3D rooftop restaurant booking demo for a made-up place called Twelve Up. Tap a glowing table and the camera flies into that chair to show its view, then book it. Table 7 faces the toilets, table 12 faces the sunset skyline. Drag to look around.">
+</head>
+<body data-view="roof">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><a class="logo" href="./">Twelve Up</a><button id="back">All tables</button></header>
+<main>
+  <section id="roof" data-beat="roof">
+    <h1>Pick your table.<br>See your view.</h1>
+    <div id="pins"></div>
+    <div class="bar"><p><b>Thu 31 Dec, sunset</b><br>Table for two</p><p class="key"><i></i>Free<i class="off"></i>Taken</p></div>
+  </section>
+  <section id="seat" data-beat="seven">
+    <div class="tag"><span id="num">7</span><div><h2 id="what"></h2><p id="why"></p></div></div>
+    <p id="hint">Drag to look around</p>
+    <button class="btn" id="book">Book this table</button>
+  </section>
+  <section id="done" data-beat="twelve" aria-live="polite">
+    <div class="card"><p>You're booked</p><div class="big" id="dnum">12</div><h2 id="dwhat"></h2><p>Thu 31 Dec, sunset. For two.</p><p class="s">This is a demo. Nothing was sent.</p><button id="again">Pick another table</button></div>
+  </section>
+</main>
+<div id="tap"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
