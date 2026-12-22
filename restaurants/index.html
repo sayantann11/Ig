@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>build_withsayantan, websites for restaurants and cafes</title>
+<meta name="claude:search" content="A one-page portfolio for a web developer who builds playful websites for restaurants and cafes. Two moving phone previews, a red noodle bar and a sunset rooftop restaurant, open as live demos. Then what a restaurant site includes and how to start by sending an Instagram message. Pink, tomato red and deep teal.">
+<meta name="description" content="Restaurant and cafe websites your guests will play with. Try two live demos, then DM SITE to @build_withsayantan.">
+<meta property="og:title" content="Restaurant websites your guests will play with">
+<meta property="og:description" content="Try two live demos, then DM SITE.">
+<meta property="og:image" content="https://sayantann11.github.io/Ig/restaurants/media/og.jpg">
+<meta property="og:url" content="https://sayantann11.github.io/Ig/restaurants/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc4da">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="fonts/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Shoulders;src:url(fonts/shoulders.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted.woff2);font-weight:400 900;font-display:swap}
+:root{--pink:#ffc4da;--ink:#2c0713;--red:#d92806;--teal:#0b3a40;--pad:clamp(16px,4vw,56px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--pink);color:var(--ink);font:17px/1.5 Schibsted,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shoulders,Impact,sans-serif;font-weight:850;line-height:.94;letter-spacing:-.005em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:#b81f02}
+.in{max-width:1280px;margin:auto;padding-inline:var(--pad)}
+
+/* first screen */
+.top{display:grid;gap:18px;padding-block:6px 48px}
+.who{font-weight:700;display:flex;justify-content:space-between;align-items:center}.who a{display:flex;align-items:center;min-height:44px;color:#a81c00;text-underline-offset:4px}
+h1{font-size:clamp(50px,14.6vw,64px)}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-inline:calc(var(--pad)*-1 + 8px)}
+.demo{display:block;text-decoration:none}
+.demo video{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:20px;background:var(--ink)}
+.demo b{display:block;font:850 27px/1 Shoulders,sans-serif;margin:12px 6px 4px}
+.demo span{display:block;margin-inline:6px;font-size:15px;line-height:1.35}
+.demo u{display:flex;align-items:center;min-height:44px;margin-inline:6px;font-weight:700;color:#a81c00;text-underline-offset:4px}
+.note{font-size:15px;max-width:58ch}
+.go{display:grid;gap:12px}
+
+@media(min-width:860px){
+ .top{grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:clamp(32px,5vw,88px);min-height:100svh;align-content:center;padding-block:28px}
+ .demos{grid-column:2;grid-row:1/5;margin:0;gap:18px;align-self:center;width:min(100%,78svh);justify-self:end}
+ .top>:not(.demos){grid-column:1}
+ h1{font-size:clamp(64px,7.6vw,118px);margin-top:4vh}
+ .lead{font-size:20px;max-width:36ch;margin-top:14px}
+ .who a{display:none}
+ .go{align-content:start;justify-items:start}
+}
+
+/* what yours gets */
+.gets{background:var(--teal);color:#ffe3ed;padding-block:clamp(56px,9vw,120px)}
+h2{font-size:clamp(42px,7vw,92px);max-width:14ch}
+.gets dl{display:grid;margin-top:36px}
+.gets dl div{display:grid;gap:4px;padding-block:20px;border-top:2px solid #ffffff2e}
+.gets dt{font:800 clamp(27px,3vw,38px)/1 Shoulders,sans-serif;color:#ffcf73}
+.gets dd{max-width:52ch}
+@media(min-width:860px){.gets dl div{grid-template-columns:1fr 1fr;align-items:baseline;gap:40px}}
+
+/* start */
+.start{background:var(--red);color:#fff;padding-block:clamp(56px,9vw,120px)}
+.start .in{display:grid;gap:32px}
+.start ol{list-style:none;padding:0;display:grid;gap:26px}
+.start h3{font-size:30px;margin-bottom:6px}
+.start p{max-width:44ch}
+.start .btn{background:#fff;color:#a81c00;justify-self:start}
+.start .btn:hover{background:#ffe3ed}
+@media(min-width:860px){.start ol{grid-template-columns:repeat(3,1fr);gap:40px}}
+
+footer{padding-block:36px 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center}
+footer p{max-width:52ch}
+footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top in">
+  <p class="who">build_withsayantan<a href="https://ig.me/m/build_withsayantan">DM SITE</a></p>
+  <h1>Restaurant websites your guests will play with</h1>
+  <div class="demos">
+    <a class="demo" href="loud/">
+      <video src="media/loud.mp4" poster="media/loud.jpg" muted loop autoplay playsinline aria-label="A red noodle bar website. A bowl fills up as the page scrolls."></video>
+      <b>LOUD</b><span>Scroll to build the bowl. Hold to slurp.</span><u>Open LOUD</u></a>
+    <a class="demo" href="twelve-up/">
+      <video src="media/twelve-up.mp4" poster="media/twelve-up.jpg" muted loop autoplay playsinline aria-label="A rooftop restaurant website. Tapping a table shows the view from it."></video>
+      <b>Twelve Up</b><span>Tap a table to see its view, then book it.</span><u>Open Twelve Up</u></a>
+  </div>
+  <p class="lead">I'm Sayantan. I design and build websites for restaurants and cafes, and you talk to me directly.</p>
+  <div class="go">
+    <a class="btn" href="https://ig.me/m/build_withsayantan">DM me the word SITE</a>
+    <p class="note">LOUD and Twelve Up are made-up places. I built them to show what yours could do.</p>
+  </div>
+</header>
+<main>
+<section class="gets"><div class="in">
+  <h2>Fun to open, easy to use</h2>
+  <dl>
+    <div><dt>A menu you can read on a phone</dt><dd>Real text with prices you can change, so nobody has to pinch and zoom a PDF.</dd></div>
+    <div><dt>Booking the way you already do it</dt><dd>A call, a WhatsApp message or the booking system you use now, one tap away.</dd></div>
+    <div><dt>Hours, address and directions</dt><dd>Easy to find from every part of the site, because that's what hungry people look for.</dd></div>
+    <div><dt>One thing people show a friend</dt><dd>Built around your food, your room or your view. It won't look like a template.</dd></div>
+  </dl>
+</div></section>
+<section class="start"><div class="in">
+  <h2>How to start</h2>
+  <ol>
+    <li><h3>Send me SITE</h3><p>Add your restaurant's name or a link to your website or Instagram page.</p></li>
+    <li><h3>I look at it myself</h3><p>I reply with the first thing I'd change. That costs you nothing.</p></li>
+    <li><h3>We agree before I build</h3><p>You get one fixed price first, then a link to try every week. The finished site is yours.</p></li>
+  </ol>
+  <a class="btn" href="https://ig.me/m/build_withsayantan">DM me the word SITE</a>
+</div></section>
+</main>
+<footer><div class="in"><p>Not a restaurant? I build websites for other small businesses too. Tell me what you need.</p><a href="https://www.instagram.com/build_withsayantan/">@build_withsayantan on Instagram</a></div></footer>
+<script>
+{ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach((v) => { v.autoplay = false; v.pause(); }); }
+</script>
+</body>
+</html>
