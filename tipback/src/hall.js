@@ -52,10 +52,10 @@ export function hall({ filming, calm, onChange, onClose, onAdd }) {
   const api = {
     S, turnTo, push, enter, bump, reset, result, sheet, draw: (t) => { S.dirty = true; draw(t); }, stop,
     async open(i, colour, W, soldOut) {
-      it = i; fab = colour; S.W = W; sold = soldOut; back = document.activeElement; open = true; $("#fit").hidden = false; document.body.classList.add("lock"); reset(); S.y = stop() - 0.4;
+      if (!open && !filming) history.pushState({ door: 1 }, ""); it = i; fab = colour; S.W = W; sold = soldOut; back = document.activeElement; open = S.open = true; $("#fit").hidden = false; document.body.classList.add("lock"); reset(); S.y = stop() - 0.4;
       ready ??= makeScene(cv).catch((e) => (console.error(e), null)); scene = await ready; if (!scene) { $("#note").textContent = "This browser can't show the hallway, but the answer above still works."; return; }
       await scene.load(i.id); if (!open) return; fitIt(); if (!filming) { $("#push").focus({ preventScroll: true }); gsap.delayedCall(calm ? 0 : 0.6, () => open && push()); }
     },
-    close(quiet) { if (!open) return; open = false; gsap.killTweensOf(S); $("#fit").hidden = true; document.body.classList.remove("lock"); sheet(false); if (!quiet) { onClose(); back?.isConnected && back.focus?.({ preventScroll: true }); } },
+    close(quiet) { if (!open) return; open = S.open = false; if (!filming && !quiet && history.state?.door) history.back(); gsap.killTweensOf(S); $("#fit").hidden = true; document.body.classList.remove("lock"); sheet(false); if (!quiet) { onClose(); back?.isConnected && back.focus?.({ preventScroll: true }); } },
   }; return api;
 }

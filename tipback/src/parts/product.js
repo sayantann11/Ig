@@ -18,10 +18,11 @@ export function product(id) {
     <button class="btn" id="add" ${out ? "disabled" : ""}>${out ? "Sold out for now" : "Add to basket"}</button>
     <form class="pin"><label>Do you deliver to me?<input inputmode="numeric" maxlength="6" placeholder="PIN code, try 411001" autocomplete="off"></label><button class="chip">Check</button><p role="status"></p></form>
     <dl><div><dt>Length</dt><dd>${i.L} cm</dd></div><div><dt>Depth</dt><dd>${i.D} cm</dd></div><div><dt>Height</dt><dd>${i.H} cm</dd></div></dl><ul>${i.stuff.map((s) => `<li>${s}</li>`).join("")}</ul></div></div>
+  <div class="buy"><b>${rupees(price(i))}</b>${i.whole ? `<button class="btn tape" data-ask>${f ? (f.ok ? "It fits" : `${f.short} cm too big`) : "Will it fit?"}</button>` : ""}<button class="btn" data-add ${out ? "disabled" : ""}>${out ? "Sold out" : "Add"}</button></div>
   <section class="row"><header><h2>Goes well with</h2></header><div class="grid">${ITEMS.filter((o) => o.id !== id && (i.cat === "beds" ? ["gol", "pebble", "tikki", "savera", "neend"].includes(o.id) : o.cat !== "beds")).slice(0, 5).filter((o) => o.id !== id).slice(0, 4).map((o) => card(o)).join("")}</div></section>`;
   $("#swatches").onclick = (e) => { const b = e.target.closest("button"); if (b) { const r = b.getBoundingClientRect(); setCol(+b.dataset.i, [r.left + r.width / 2, r.top + r.height / 2]); } };
   $("#swatches").onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = ((chosen[id] ?? 0) + d + i.cols.length) % i.cols.length; setCol(n); $$("#swatches button")[n].focus(); };
   $(".thumbs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; gv = b.dataset.v; for (const o of $$(".thumbs button")) o.setAttribute("aria-pressed", o === b); swap($(".stage"), pic(id, gv, chosen[id] ?? 0), `${i.name}, ${b.ariaLabel}`); };
-  if ($("#ask")) $("#ask").onclick = () => (db.door ? check(i) : askDoor(i)); $("#add").onclick = () => add(i);
+  if ($("#ask")) $("#ask").onclick = () => (db.door ? check(i) : askDoor(i)); $("#add").onclick = $("[data-add]").onclick = () => add(i); if ($("[data-ask]")) $("[data-ask]").onclick = $("#ask").onclick;
   $(".pin").onsubmit = (e) => { e.preventDefault(); $(".pin p").innerHTML = where($(".pin input").value).text; };
 }

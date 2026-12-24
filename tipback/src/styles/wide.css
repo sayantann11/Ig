@@ -12,3 +12,12 @@ body > footer { margin-top: 80px; padding: 36px var(--pad); background: var(--de
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 @media (max-width: 799px) { .colr { order: -1; margin: 0; } #swatches button { width: 46px; height: 46px; } #swatches { gap: 11px; } .thumbs { position: absolute; right: 12px; bottom: 12px; padding: 0; gap: 8px; } .thumbs button { width: 56px; height: 56px; border-radius: 12px; box-shadow: 0 0 0 2px #fff; } .thumbs [aria-pressed=true] { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--deep); } .pd { gap: 16px; } }
 @media (min-width: 1100px) { .row .grid { grid-template-columns: repeat(4, 1fr); } }
+/* phone: the price and both buttons are always in reach, and the picture leaves room for the answer */
+.buy { display: none; } .warn { color: var(--red); font-weight: 600; } .near { grid-column: 1/-1; color: var(--mute); }
+.visit { margin: 72px var(--pad) 0; display: grid; gap: 28px; } .shopcard { background: var(--soft); border-radius: 26px; padding: 30px 24px 22px; display: grid; gap: 8px; justify-items: start; } .shopcard .ad { font-weight: 600; font-size: 19px; margin-top: 8px; } .shopcard .btn { margin: 12px 0 4px; } .visit ul { display: grid; gap: 20px; align-content: center; } .visit li { border-top: 2px solid var(--line); padding-top: 18px; } .visit h3 { font-size: 25px; margin-bottom: 4px; } .visit li p { color: var(--mute); }
+@media (max-width: 799px) {
+  .hero .pics { aspect-ratio: auto; height: clamp(190px, 37svh, 380px); } .hero .pics img { object-position: 50% 60%; } .say { padding: 20px 18px 18px; } .say h1 { font-size: clamp(30px, min(9.6vw, 5.4svh), 44px); } .acts { grid-template-columns: auto 1fr; gap: 8px; margin-top: 16px; } .say .btn { padding: 0 14px; font-size: 17px; min-height: 54px; }
+  .stage { aspect-ratio: auto; height: clamp(240px, 45svh, 400px); } .stage img { object-position: 50% 72%; } .info #ask, .info #add, .info .pr { display: none; } [data-at="p"] { padding-bottom: 78px; } [data-at="p"] #toast { bottom: 92px; }
+  .buy { position: fixed; z-index: 15; inset: auto 0 0; display: flex; align-items: center; gap: 8px; background: #fff; border-top: 2px solid var(--line); padding: 10px 16px max(10px, env(safe-area-inset-bottom)); } .buy > b { font: 700 23px/1 Bric; margin-right: auto; } .buy .btn { padding: 0 16px; min-height: 54px; font-size: 17px; }
+}
+@media (min-width: 800px) { .visit { grid-template-columns: 1fr 1.2fr; gap: 56px; margin-top: 90px; } .shopcard { padding: 40px; } }

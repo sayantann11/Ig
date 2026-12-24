@@ -1,6 +1,6 @@
 # Close your laptop: 3 Claude Duet prompts to copy
 
-> **More free code:** [Twelve Up, tap a restaurant table and see its real view in 3D](twelve-up/). [ChatWrapped, your WhatsApp chat as a year-in-review story](chat-wrapped/), runs fully in the browser. [LOUD, a 3D noodle bar website, with the prompt](loud-noodle-bar/). [Same cafe, three eras of web design (2006, 2016, 2026)](cafe-3-eras/), with a 3D three.js coffee can.
+> **More free code:** [Tipback, a furniture shop that checks if the sofa fits your door](tipback/). [Twelve Up, tap a restaurant table and see its real view in 3D](twelve-up/). [ChatWrapped, your WhatsApp chat as a year-in-review story](chat-wrapped/), runs fully in the browser. [LOUD, a 3D noodle bar website, with the prompt](loud-noodle-bar/). [Same cafe, three eras of web design (2006, 2016, 2026)](cafe-3-eras/), with a 3D three.js coffee can.
 
 
 ![Claude works while you sleep](cover.jpg)

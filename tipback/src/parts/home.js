@@ -1,5 +1,5 @@
 // Home page: hero, categories, two product rows, the yellow door band.
-import { item } from "../data.js";
+import { item, VISIT } from "../data.js";
 import { fits } from "../fit.js";
 import { db } from "../store.js";
 import { $, page, pic, card, chosen, catName } from "./ui.js";
@@ -14,5 +14,7 @@ export function home() {
   <section class="cats">${[["sofas", "tara", 1], ["chairs", "gol", 0], ["tables", "thali", 0], ["beds", "neend", 0]].map(([k, id, n]) => `<a href="#/shop/${k}"><img src="${pic(id, "thumb", n)}" alt="" loading="lazy" width="600" height="600"><b>${catName(k)}</b></a>`).join("")}</section>
   <section class="row"><header><h2>Pick a colour, right here</h2><a href="#/shop">All furniture</a></header><div class="grid">${["golu", "tara", "gol", "chhoti"].map((id) => card(item(id))).join("")}</div></section>
   ${doorBand()}
-  <section class="row"><header><h2>For the rest of the house</h2></header><div class="grid">${["savera", "pebble", "tikki", "neend"].map((id) => card(item(id))).join("")}</div></section>`;
+  <section class="row"><header><h2>For the rest of the house</h2></header><div class="grid">${["savera", "pebble", "tikki", "neend"].map((id) => card(item(id))).join("")}</div></section>
+  <section class="visit"><div class="shopcard"><h2>Come and sit on it</h2><p class="ad">${VISIT.address}</p><p>${VISIT.hours}</p><p>Phone ${VISIT.phone}</p><button class="btn wa" data-chat>Ask us on WhatsApp</button><p class="fine">Sample details. A real shop's own go here.</p></div>
+    <ul>${VISIT.promises.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join("")}</ul></section>`;
 }

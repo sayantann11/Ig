@@ -15,13 +15,15 @@ import { askDoor, gotDoor, check, H } from "./parts/door.js";
 /* ---------- moving around ---------- */
 page.addEventListener("submit", (e) => { if (!e.target.matches(".mydoor")) return; e.preventDefault(); if (!gotDoor($("input", e.target).value)) return toast("Type a width between 50 and 200 cm"); F.fit = true; F.cat = "sofas"; F.q = F.col = ""; F.max = 0; if (location.hash === "#/shop/sofas") route(); else location.hash = "#/shop/sofas"; });
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-door], [data-clear], [data-hero], [data-no], [data-wipe]"); if (!t) return;
+  const t = e.target.closest("[data-door], [data-clear], [data-hero], [data-no], [data-wipe], [data-chat]"); if (!t) return;
   if ("door" in t.dataset) askDoor(location.hash.startsWith("#/shop") ? null : item("mira"));
+  if ("chat" in t.dataset) toast("In a real shop, this opens your WhatsApp");
   if ("clear" in t.dataset) { Object.assign(F, { col: "", max: 0, fit: false, q: "" }); $("#find input").value = ""; shop(); }
   if (t.dataset.hero) { const n = +t.dataset.hero, m = item("mira"), im = $(".hero picture img"); chosen.mira = n; for (const b of $$("[data-hero]")) b.setAttribute("aria-pressed", b === t); $(".tint b").textContent = m.cols[n].name; const wide = matchMedia("(min-width: 800px)").matches, box = $(".pics"); const r = t.getBoundingClientRect(); swap(box, pic("mira", wide ? "hero" : "main", n), `Mira sofa in ${m.cols[n].name}`, [r.left + r.width / 2, r.top + r.height / 2]); }
   if (t.dataset.no) { const o = orders().find((x) => x.no === +t.dataset.no); db.st[o.no] = (o.st + 1) % 3; save(); t.textContent = STEPS[db.st[o.no]]; t.className = `chip s${db.st[o.no]}`; }
   if ("wipe" in t.dataset) { wipe(); count(); owner(); toast("Demo reset"); }
 });
+addEventListener("popstate", () => H.S.open && H.close()); // phone Back closes the door check, not the page
 $("#find").onsubmit = (e) => { e.preventDefault(); $("#find input").blur(); }; $("#find input").oninput = (e) => { F.q = e.target.value; F.cat = ""; if (location.hash !== "#/shop") { history.pushState(null, "", "#/shop"); route(false); $("#find input").focus(); } else shop(); };
 $("#cart").onclick = () => { basket(); show($("#basket")); };
 $("nav").innerHTML = CATS.map(([k, n]) => `<a href="#/shop/${k}">${n}</a>`).join("");

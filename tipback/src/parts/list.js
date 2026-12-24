@@ -6,7 +6,15 @@ import { $, $$, page, card, chosen, show, catName } from "./ui.js";
 import { askDoor } from "./door.js";
 
 export const F = { cat: "", q: "", col: "", max: 0, fit: false, sort: "" }; const MAX = 70000;
-export const found = () => { const q = F.q.toLowerCase().trim().split(/\s+/).filter(Boolean); const l = ITEMS.filter((i) => (!F.cat || i.cat === F.cat) && (!F.col || i.cols.some((c) => c.group === F.col)) && (!F.max || price(i) <= F.max) && (!F.fit || !db.door || fits(i, db.door).ok) && q.every((w) => `${i.name} ${i.kind} ${i.cat} ${i.line} ${i.stuff.join(" ")} ${i.cols.map((c) => c.name).join(" ")}`.toLowerCase().includes(w.replace(/s$/, "")))); if (F.sort) l.sort((a, b) => (price(a) - price(b)) * (F.sort === "up" ? 1 : -1)); return l; };
+const MEAN = { gray: "grey", couches: "couch", seats: "seater", seat: "seater", centre: "coffee", white: "light", cream: "light", beige: "light", black: "dark", orange: "red", maroon: "red", purple: "red" }, SKIP = new Set(["a", "the", "for", "with", "in", "and", "set", "my", "of"]);
+const wordsOf = (q) => q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !SKIP.has(w)).map((w) => MEAN[w] || w), textOf = (i) => ` ${i.name} ${i.kind} ${i.cat} ${i.tags} ${i.line} ${i.stuff.join(" ")} ${i.cols.map((c) => `${c.name} ${c.group}${c.group === "dark" ? " grey" : ""}`).join(" ")}`.toLowerCase().replace(/[^a-z0-9]+/g, " ");
+const hits = (i, w) => w.filter((x) => textOf(i).includes(" " + (x.length > 4 ? x.replace(/s$/, "") : x))).length;
+let close = false;                       // true when nothing matched every word and the nearest pieces are shown
+export const found = () => {
+  let l = ITEMS.filter((i) => (!F.cat || i.cat === F.cat) && (!F.col || i.cols.some((c) => c.group === F.col)) && (!F.max || price(i) <= F.max) && (!F.fit || !db.door || fits(i, db.door).ok)); close = false; const w = wordsOf(F.q);
+  if (w.length) { const n = new Map(l.map((i) => [i, hits(i, w)])), top = Math.max(0, ...n.values()); close = top > 0 && top < w.length; l = l.filter((i) => top && n.get(i) === top); for (const i of l) { const k = i.cols.findIndex((c) => w.some((x) => c.group === x || c.name.toLowerCase() === x || (x === "grey" && c.group === "dark"))); if (k >= 0) chosen[i.id] = k; } }
+  if (F.sort) l.sort((a, b) => (price(a) - price(b)) * (F.sort === "up" ? 1 : -1)); return l;
+};
 export function filterForm() {
   return `<fieldset><legend>Colour</legend><div class="cg">${GROUPS.map(([g, n, h]) => `<button type="button" data-col="${g}" aria-pressed="${F.col === g}"><i style="--c:${h}"></i>${n}</button>`).join("")}</div></fieldset>
   <fieldset><legend>Price up to</legend><label class="range"><output>${F.max ? rupees(F.max) : "Any price"}</output><input type="range" min="5000" max="${MAX}" step="5000" value="${F.max || MAX}" aria-label="Highest price"></label></fieldset>
@@ -20,7 +28,7 @@ export function shop() {
 export function list() {
   const l = found(), h = $(".shop h1"); if (!h) return; h.textContent = F.q ? `“${F.q}”` : F.cat ? catName(F.cat) : "All furniture"; const n = !!F.col + !!F.max + (F.fit && !!db.door); $("#openF").textContent = n ? `Filters, ${n} on` : "Filters";
   if (F.col) for (const i of l) { const k = i.cols.findIndex((c) => c.group === F.col); if (i.cols[chosen[i.id] ?? 0].group !== F.col) chosen[i.id] = k; }
-  $("#list").innerHTML = l.length ? l.map((i) => card(i)).join("") : `<div class="none"><h2>Nothing matches that.</h2><p>Try another colour or a higher price.</p><button class="btn" data-clear>Clear filters</button></div>`;
+  $("#list").innerHTML = l.length ? (close ? `<p class="near">Nothing matches every word. These come closest.</p>` : "") + l.map((i) => card(i)).join("") : `<div class="none"><h2>Nothing matches that.</h2><p>Try another colour or a higher price.</p><button class="btn" data-clear>Clear filters</button></div>`;
 }
 export function wire(root) {
   if (!root) return; root.onclick = (e) => { const b = e.target.closest("[data-col]"); if (!b) return; F.col = F.col === b.dataset.col ? "" : b.dataset.col; for (const o of $$("[data-col]")) o.setAttribute("aria-pressed", o.dataset.col === F.col); list(); };
