@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I made the paper sofa reel, a free guide</title>
+<meta name="description" content="The steps, prompts, free tools and code behind the paper-cut sofa reel by @build_withsayantan.">
+<meta name="theme-color" content="#1a284e">
+<link rel="icon" href="../../restaurants/logo.svg">
+<style>
+@font-face{font-family:Shoulders;src:url(../../restaurants/fonts/shoulders.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(../../restaurants/fonts/schibsted.woff2);font-weight:400 900;font-display:swap}
+:root{--navy:#1a284e;--yel:#fac428;--cream:#fcf3de;--rust:#b23a14;--ink:#1e222e;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--cream);color:var(--ink);font:18px/1.55 Schibsted,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Shoulders,Impact,sans-serif;font-weight:850;line-height:1;text-wrap:balance}
+a{color:var(--rust);font-weight:600;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.in{max-width:760px;margin:auto;padding-inline:20px}
+header{background:var(--navy);color:#fff;padding:36px 0 56px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),93% 100%,84% calc(100% - 11px),71% calc(100% - 2px),58% calc(100% - 13px),44% calc(100% - 3px),30% calc(100% - 12px),17% 100%,8% calc(100% - 9px),0 calc(100% - 1px))}
+header .in{max-width:980px;display:grid;gap:28px;align-items:center}
+header a{color:var(--yel)}
+h1{font-size:clamp(46px,12vw,84px);color:var(--yel);margin:14px 0}
+header img{width:min(62vw,290px);height:auto;border:8px solid #fff;transform:rotate(2deg);justify-self:center;box-shadow:0 14px 30px #0006}
+h2{font-size:clamp(36px,8vw,52px);margin:56px 0 14px}
+h3{font-size:29px;margin:0 0 6px}
+p+p{margin-top:12px}
+ol.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:36px;margin-top:22px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.steps>li:before{content:counter(s);font:850 28px/44px Shoulders,sans-serif;width:44px;height:44px;text-align:center;background:var(--yel);transform:rotate(-4deg)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #d9cba8;padding:14px 16px;font:15.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.box{margin-top:14px}.box button{font:700 16px Schibsted,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+.box button:hover{background:#2c3f74}
+ul{padding-left:22px;display:grid;gap:10px}
+.star{width:180px;height:auto;display:block;margin-top:14px;border:6px solid #fff;box-shadow:0 6px 16px #0003}
+footer{background:var(--navy);color:#fff;margin-top:64px;padding:44px 0 56px}footer h2{margin-top:0;color:var(--yel)}footer a{color:var(--yel)}
+@media(min-width:760px){header .in{grid-template-columns:1.5fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div><p>Free guide by <a href="https://instagram.com/build_withsayantan">@build_withsayantan</a></p>
+<h1>How I made the paper sofa reel</h1>
+<p>A working furniture shop, a paper woman and 28 seconds of video, all put together with code in Claude Code. Here are the steps, the prompts and the free files.</p></div>
+<img src="reel.jpg" width="600" height="1067" alt="First scene of the reel: a paper-cut woman pushes a sofa that is stuck in a doorway, with the words Won't fit">
+</div></header>
+
+<main class="in">
+<h2>Take these first</h2>
+<ul>
+<li><a href="https://github.com/sayantann11/Ig/tree/main/paper-reel">The reel skill</a>: instructions Claude Code follows to make a reel in this style, plus a small script that turns any cutout into moving torn paper.</li>
+<li><a href="https://github.com/sayantann11/Ig/tree/main/tipback">The shop's code</a>, and the <a href="../tipback/">live shop</a> to try. It's a demo with made-up products.</li>
+</ul>
+<h3 style="margin-top:28px">What you need</h3>
+<p>A computer, <a href="https://claude.com/claude-code">Claude Code</a> (it needs a paid Claude plan or API credit), Python, Node.js and <a href="https://ffmpeg.org">ffmpeg</a>. For the character's pictures I used Gemini's free plan.</p>
+<div class="box"><pre>git clone https://github.com/sayantann11/Ig
+mkdir -p ~/.claude/skills
+cp -r Ig/paper-reel ~/.claude/skills/</pre><button type="button">Copy install lines</button></div>
+<p style="margin-top:12px">On Windows, copy the <b>paper-reel</b> folder into <b>.claude\skills</b> in your user folder. Then type <b>/paper-reel</b> in Claude Code and say what your reel is about.</p>
+
+<h2>The steps</h2>
+<ol class="steps">
+<li><div><h3>Pick one problem</h3><p>One person, one thing that goes wrong, one fix. Mine: a new sofa that won't go through the door. The website checks it before you buy.</p></div></li>
+<li><div><h3>Build a website that really works</h3><p>Do this before the video. The reel can only be as good as the thing it shows.</p>
+<div class="box"><pre>Build a website for [type of shop]. The visitor is [person] and their problem is [problem]. They go through these steps: [3 to 5 taps], and end with [result]. Every step must really work on a phone 390 px wide. Make a rough version of the whole journey first. Then repeat: take screenshots, find the weakest thing, fix it. No invented reviews or real shop names.</pre><button type="button">Copy prompt</button></div></div></li>
+<li><div><h3>Write the script</h3><p>Show the problem in the first 2.5 seconds, then the website in use, then the turn, then what to do next. Speak slowly: about 2.3 words a second.</p>
+<div class="box"><pre>Write a 28 second reel script about [problem] and [website]. First 2.5 seconds: the problem, full screen, already moving. Then 3 to 5 taps in the website, each with a result you can see. Put the biggest moment on the music drop. Last 5 seconds: who it is for and what to send me. Give me a table: time, voice, picture, big words on screen. Simple English.</pre><button type="button">Copy prompt</button></div></div></li>
+<li><div><h3>Make the voice and music</h3><p>Do sound before pictures, because it sets the timing. The voice came from OmniVoice, a free tool that runs on your own computer. Whisper listened back to check each word and gave the exact times. The music is our own, made in Python. Only copy a voice if its owner says yes.</p></div></li>
+<li><div><h3>Make the character</h3><p>One still picture per pose: push, kick, jump, sit, point. The woman is AI-made and isn't a real person. Start with one picture you like, then attach it and ask for each new pose.</p>
+<div class="box"><pre>Next picture of the same person from the photo I attached: same face, hair, clothes, light and plain light-blue background. Portrait format, whole body in frame with empty space on all sides, no part cut off. New pose: seen from the side, leaning hard forward with both arms straight out and palms flat, as if pushing a heavy sofa. Do not draw the sofa. Real studio photograph, nothing else in the picture, no text.</pre><button type="button">Copy prompt</button></div></div></li>
+<li><div><h3>Cut her out and move her</h3><p>Remove the background, add a white torn edge and a shadow, then cut the picture at the joints. Code turns the arms and legs 12 times a second, so it looks like stop motion. The talking face is a set of stills with different mouth shapes, picked by how loud the voice is.</p>
+<p>The script in the reel skill does the torn paper part. Run it without a picture and you get this star.</p><img class="star" src="starter.jpg" width="480" height="853" alt="A yellow paper star and the words It fits on blue crumpled paper" loading="lazy"></div></li>
+<li><div><h3>Film the website with code</h3><p>A script opens the site at phone size, taps through it and saves every frame. No screen recording. Hold each answer still for 1.5 seconds so people can read it.</p></div></li>
+<li><div><h3>Build it in parts</h3><p>Every shot, voice line and paper word has its own file. When one thing is wrong, you redo that one thing.</p></div></li>
+<li><div><h3>Make a small draft and be hard on it</h3><p>Render it small, then ask for the ten worst problems. Mine had a doorway nobody could read and a hand covering the most important number. Fix those, then do one full-size render.</p>
+<div class="box"><pre>You did not make this. You own a [type of shop] and you are scrolling on your phone. Look at these frames. List the ten worst problems, worst first: which second, what looks wrong, what to do instead. Then tell me: who is this for, what does it do for your shop, and would you send a message?</pre><button type="button">Copy prompt</button></div></div></li>
+</ol>
+
+<h2>What this reel used</h2>
+<ul>
+<li><a href="https://claude.com/claude-code">Claude Code</a>: wrote the shop, the animation and the edit</li>
+<li><a href="https://github.com/Jakeschincariol/instagram-agent-skill">instagram-agent-skill</a>: scored the hook</li>
+<li><a href="https://pypi.org/project/bpy/">Blender for Python</a>: the 3D furniture and hallway</li>
+<li><a href="https://vite.dev">Vite</a> and <a href="https://gsap.com">GSAP</a>: the shop's pages and movement</li>
+<li><a href="https://github.com/microsoft/playwright">Playwright</a>: filmed and tested the shop</li>
+<li><a href="https://opencv.org">OpenCV</a>, NumPy and <a href="https://ffmpeg.org">ffmpeg</a>: every frame and the final video</li>
+<li><a href="https://github.com/xuebinqin/DIS">ISNet</a>: removed the backgrounds</li>
+<li><a href="https://github.com/KwaiVGI/LivePortrait">LivePortrait</a>: still faces with different mouths and expressions</li>
+<li><a href="https://github.com/k2-fsa/OmniVoice">OmniVoice</a> and <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a>: the voice and its word times</li>
+<li>Gemini and Canva: the character's still pictures</li>
+</ul>
+<p style="margin-top:14px">These belong to the people who made them. Check each licence before paid work.</p>
+</main>
+<footer><div class="in"><h2>Want one for your shop?</h2><p>DM <b>SITE</b> and your shop's name to <a href="https://instagram.com/build_withsayantan">@build_withsayantan</a>. I'll show you how it could work on your site.</p></div></footer>
+<script>
+document.querySelectorAll(".box button").forEach(b=>{const l=b.textContent;b.onclick=async()=>{const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(p);b.textContent="Selected, now copy it"}setTimeout(()=>b.textContent=l,1800)}})
+</script>
+</body>
+</html>
