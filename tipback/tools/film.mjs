@@ -8,7 +8,7 @@ const go = (h) => async (p) => { await p.evaluate((h) => { location.hash = h; },
 export const CLIPS = {
   home: { len: 2.0, before: go("#/"), cues: [] },
   pick: { len: 3.2, before: go("#/shop/sofas"), cues: [[0.15, ...scroll(0, 60, 0.4)], [0.75, "tap", "#list .card a.shot"], [1.35, "tap", '#swatches [data-i="1"]'], [1.85, "tap", '#swatches [data-i="2"]'], [2.35, "tap", '#swatches [data-i="4"]'], [2.8, "tap", '#swatches [data-i="0"]']] },
-  door: { len: 4.2, before: go("#/p/mira"), cues: [[0.35, "tap", "#ask"], [1.25, 'document.querySelector("#dIn").value="8"'], [1.5, 'document.querySelector("#dIn").value="85"'], [3.5, "mark", "#dGo"]] },
+  door: { len: 4.2, before: go("#/p/mira"), cues: [[0.35, "tap", "[data-ask]"], [1.25, 'document.querySelector("#dIn").value="8"'], [1.5, 'document.querySelector("#dIn").value="85"'], [3.5, "mark", "#dGo"]] },
   jam: { len: 2.2, before: hall, cues: [[0.0, "__app.H.push()"]] },
   tip: { len: 2.2, before: async (p) => { await hall(p); await p.evaluate(() => { __app.H.S.y = __app.H.stop(); __app.H.S.hot = 0.55; }); }, cues: [[0.3, "tap", "#tip"]] },
   spare: { len: 2.0, before: async (p) => { await hall(p); await p.evaluate(() => __app.H.turnTo(1, 0.01)); }, cues: [] },
@@ -19,7 +19,7 @@ const [, , which = "all", every = "1", scale = "2.7693"] = process.argv, FPS = 3
 const { url, browser, close } = await open();
 for (const name of which === "all" ? Object.keys(CLIPS) : which.split(",")) {
   const c = CLIPS[name], out = `clips/${name}`; rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
-  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: +scale }); p.on("pageerror", (e) => { console.error(name, e.message); process.exitCode = 1; });
+  const p = await browser.newPage({ viewport: { width: 390, height: 804 }, deviceScaleFactor: +scale }); p.on("pageerror", (e) => { console.error(name, e.message); process.exitCode = 1; });
   await p.goto(url + "?film"); await p.waitForFunction(() => window.__film); await p.addStyleTag({ content: ".demo{display:none!important}*{scrollbar-width:none!important}:focus-visible{outline:0!important}" }); await p.evaluate(() => document.fonts.ready); await c.before(p);
   let t0 = 0; const step = (t, paint) => p.evaluate(([t, x]) => __film.step(t, x), [t, paint]); await step(0.05, false); for (const e of c.pre || []) await p.evaluate(e); for (; t0 < 1.5; t0 += 0.1) await step(t0, false);
   const taps = []; let q = 0;
