@@ -1,0 +1,9 @@
+/* One file per part. wide.css holds the footer, tablet and laptop sizes. */
+@import "./styles/base.css";
+@import "./styles/home.css";
+@import "./styles/list.css";
+@import "./styles/product.css";
+@import "./styles/sheets.css";
+@import "./styles/door.css";
+@import "./styles/owner.css";
+@import "./styles/wide.css";
