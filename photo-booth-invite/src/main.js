@@ -171,10 +171,12 @@ async function mine(fresh) {
   move(drop, [{ transform: big }, { transform: 'rotate(-1deg)' }], 380); rest.forEach(e => move(e, [{ opacity: 0 }, { opacity: 1 }], 300, { delay: 120, fill: 'backwards' }))
 }
 function petals(host = document.body) {
+  const box = el('div'); box.className = 'petals'; host.prepend(box)
   for (let i = 0; i < 22; i++) {
-    const p = new Image(), x = Math.random() * 100, s = .5 + Math.random() * .9; p.src = `art/flower-${1 + i % 3}.webp`; p.className = 'petal'; p.style.left = x + 'vw'; host.prepend(p)
-    p.animate([{ transform: `scale(${s})` }, { transform: `translate(${Math.random() * 90 - 45}px,${innerHeight + 110}px) rotate(${Math.random() * 720 - 360}deg) scale(${s})` }], { duration: 1500 + Math.random() * 1500, delay: Math.random() * 500, easing: 'cubic-bezier(.4,.1,.8,.9)', fill: 'both' }).finished.then(() => p.remove())
+    const p = new Image(), s = .5 + Math.random() * .9; p.src = `art/flower-${1 + i % 3}.webp`; p.alt = ''; p.className = 'petal'; p.style.left = Math.random() * 100 + '%'; box.append(p)
+    p.animate([{ transform: `scale(${s})` }, { transform: `translate(${Math.random() * 90 - 45}px,${innerHeight + 110}px) rotate(${Math.random() * 720 - 360}deg) scale(${s})` }], { duration: 1500 + Math.random() * 1500, delay: Math.random() * 500, easing: 'cubic-bezier(.4,.1,.8,.9)', fill: 'both' })
   }
+  setTimeout(() => box.remove(), 3600)
 }
 document.querySelectorAll('.re').forEach((b, i) => b.onclick = () => { redo = i; camera() })
 const share = async () => { try { await navigator.share({ files: [file] }); return true } catch (e) { return e.name === 'AbortError' } }
@@ -221,9 +223,10 @@ function answer(yes) {
   $('wa').href = `https://wa.me/${set.whatsapp}?text=${encodeURIComponent(text)}`
   $('stamp').hidden = !yes; $('donetext').textContent = yes ? `${many > 1 ? `${many} of you` : 'You'} at the ${list}. ${send}` : `We'll miss you. ${send}`
   form.forEach(f => f.hidden = true); $('done').hidden = false; $('by').textContent = ''
+  $('done').scrollIntoView({ block: 'center', behavior: 'instant' })   // the form above just closed, so the page got shorter
   if (yes) { move($('stamp'), [{ transform: 'scale(2.4) rotate(14deg)', opacity: 0 }, { transform: 'scale(.94) rotate(-5deg)', opacity: 1, offset: .7 }, { transform: 'rotate(-4deg)' }], 380, { easing: 'cubic-bezier(.5,0,.8,.5)' }); if (!calm) petals() }
 }
 $('yes').onclick = () => answer(true); $('no').onclick = () => answer(false)
-$('undo').onclick = () => { form.forEach(f => f.hidden = false); $('done').hidden = true; $('by').textContent = `Please reply by ${set.replyBy}.` }
+$('undo').onclick = () => { form.forEach(f => f.hidden = false); $('done').hidden = true; $('by').textContent = `Please reply by ${set.replyBy}.`; document.querySelector('#reply h2').scrollIntoView({ block: 'start', behavior: 'instant' }) }
 document.querySelector('#reply form').onsubmit = e => e.preventDefault()
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { move($('pin'), [{ transform: 'translateY(-160px)', opacity: 0 }, { transform: 'translateY(0) scaleY(.86)', opacity: 1, offset: .7 }, { transform: 'none' }], 520); o.disconnect() } }, { threshold: .5 }).observe($('map'))

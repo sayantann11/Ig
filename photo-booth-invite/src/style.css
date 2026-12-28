@@ -2,7 +2,7 @@
 @font-face{font-family:Anek;src:url(/anek.woff2);font-weight:100 800;font-display:swap}
 :root{--plum:#3e1230;--red:#c41c2c;--sun:#ffd23e;--cream:#f8eace;--pink:#d62662;--teal:#1f7f82}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--teal)}
+html{scroll-behavior:smooth;overflow-x:hidden;background:var(--teal)}
 body{font:500 17px/1.4 Anek,sans-serif;color:var(--plum);overflow-x:hidden}
 body.lock{overflow:hidden}
 h2{font:32px/1.05 Shri;color:var(--red);text-wrap:balance}
@@ -71,7 +71,9 @@ a.btn,.btn.dark{display:grid;place-items:center}
 #mine.hold #tip{color:var(--sun);font-size:21px;line-height:1.2;font-weight:700;text-wrap:balance}
 #mine.hold #drop{animation:pulse .9s ease-in-out infinite alternate}
 @keyframes pulse{to{scale:1.04}}
-.petal{position:fixed;z-index:6;width:34px;pointer-events:none;top:-50px}
+.petals{position:fixed;inset:0;overflow:hidden;z-index:6;pointer-events:none}
+#mine .petals{z-index:0}
+.petal{position:absolute;width:34px;pointer-events:none;top:-50px}
 #flash{position:fixed;inset:0;z-index:9;background:#fffdf2;opacity:0;pointer-events:none}
 
 #details,#reply{position:relative;padding:34px 20px 64px}
@@ -109,4 +111,5 @@ fieldset{border:0;padding:0;margin:20px 0}
 #donetext{text-align:center;font-weight:600;font-size:18px;margin:0 0 16px}
 #foot{margin-top:34px;font-size:15px;text-align:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#mine .petal{z-index:0}
+/* the stamp lands from large; without this a phone would zoom the whole page out */
+#details,#reply{overflow-x:clip}
